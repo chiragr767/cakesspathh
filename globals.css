@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    overflow-x: hidden;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-fraunces), serif;
+    letter-spacing: -0.01em;
+  }
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid #8c5a2b;
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  .eyebrow {
+    @apply text-[12.5px] tracking-[0.14em] uppercase text-caramelDark font-semibold mb-2.5;
+  }
+}
+
+/* ---------- scroll reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.reveal-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- placeholder blocks ---------- */
+.placeholder-block {
+  border: 1.5px dashed #e4d6bf;
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: rgba(228, 214, 191, 0.18);
+  color: #9c8874;
+}
+.placeholder-block span:first-child {
+  font-weight: 600;
+  color: #6b5645;
+  font-size: 13.5px;
+}
+.placeholder-sub {
+  font-size: 12.5px;
+  font-style: italic;
+}
+
+/* ---------- 3D tilt card ---------- */
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease-out, box-shadow 0.3s ease;
+  will-change: transform;
+}
+
+/* ---------- rotating seal text ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .seal-text {
+    animation: spin 26s linear infinite;
+    transform-origin: 60px 60px;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- hero parallax layers ---------- */
+.parallax-layer {
+  transition: transform 0.1s linear;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .tilt-card,
+  .parallax-layer {
+    transition: none !important;
+    transform: none !important;
+  }
+}
